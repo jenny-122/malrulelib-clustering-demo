@@ -11,15 +11,13 @@ The project reimplements selected parts of the experimental design from the publ
 - Paper-listed code URL: [sonkar-lab/llm_misconception_discovery](https://github.com/sonkar-lab/llm_misconception_discovery)
 - Dataset: [MalRuleLib](https://github.com/sonkar-lab/malrulelib) — 101 executable mathematical misconception families
 
-## Current stage
+## What this demo tests
 
-The current development branch builds embeddings and runs a fraction clustering pilot:
+This repository supports the Approximation Algorithms project report. The main question is how the choice of clustering method affects the comparison between full student records and step-error annotations.
 
-1. set up a reproducible Python environment with `uv`
-2. download a pinned version of the MalRuleLib data
-3. detect CUDA, Apple MPS, or CPU
-4. verify the local setup
-5. generate BGE-M3 embeddings and compare k-center cluster counts
+On the same MalRuleLib fraction subset, we compare farthest-first k-center, k-means, and PCA + k-means at `k=5`. All three use the same BGE-M3 embeddings as inputs, the same problem-template split, and the same scoring procedure. Farthest-first k-center selects actual training responses as representatives to limit the worst-case distance. K-means fits centroids to minimize total squared distance, and the PCA variant fits those centroids in a 64-dimensional projection.
+
+The held-out table reports how each method performs on the same 150 test responses. The separate Leiden experiment explores how many groups emerge when the number of clusters is left open.
 
 ## Setup
 
@@ -166,11 +164,3 @@ Means across the five seeds, scored on the same 360 responses used to build the 
 | Step-error annotation | 6 | 0.7549 | 0.6760 |
 
 These scores describe the partitions on the full fraction subset. The table above uses held-out responses. The graph run saves per-seed metrics and assignments under `outputs/fraction-clustering-comparison/leiden/`.
-
-## What this demo tests
-
-This repository supports the Approximation Algorithms project report. The main question is how the choice of clustering method affects the comparison between full student records and step-error annotations.
-
-On the same MalRuleLib fraction subset, we compare farthest-first k-center, k-means, and PCA + k-means at `k=5`. All three use the same BGE-M3 embeddings as inputs, the same problem-template split, and the same scoring procedure. Farthest-first k-center selects actual training responses as representatives to limit the worst-case distance. K-means fits centroids to minimize total squared distance, and the PCA variant fits those centroids in a 64-dimensional projection.
-
-The held-out table reports how each method performs on the same 150 test responses. The separate Leiden experiment explores how many groups emerge when the number of clusters is left open.
