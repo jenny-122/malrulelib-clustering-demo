@@ -167,14 +167,10 @@ Means across the five seeds, scored on the same 360 responses used to build the 
 
 These scores describe the partitions on the full fraction subset. The table above uses held-out responses. The graph run saves per-seed metrics and assignments under `outputs/fraction-clustering-comparison/leiden/`.
 
-## Project direction
+## What this demo tests
 
-The course-project comparison currently holds the downstream pipeline fixed while comparing two representations of the same MalRuleLib records:
+This repository supports the Approximation Algorithms project report. The main question is how the choice of clustering method affects the comparison between full student records and step-error annotations.
 
-```text
-full student record
-        vs.
-step-error annotation
-```
+On the same MalRuleLib fraction subset, we compare farthest-first k-center, k-means, and PCA + k-means at `k=5`. All three use the same BGE-M3 embeddings as inputs, the same problem-template split, and the same scoring procedure. Farthest-first k-center selects actual training responses as representatives to limit the worst-case distance. K-means fits centroids to minimize total squared distance, and the PCA variant fits those centroids in a 64-dimensional projection.
 
-Both representations use the same embedding model. Within each comparison, they also use the same clustering method and evaluation procedure.
+The held-out table reports how each method performs on the same 150 test responses. The separate Leiden experiment explores how many groups emerge when the number of clusters is left open.
